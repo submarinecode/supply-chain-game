@@ -1,6 +1,6 @@
-# Harbor & Wick — Supply Chain Operations Lab
+# Squawk Logistics Corp — Supply Chain Operations Lab
 
-A browser operations lab for the bullwhip effect. Two stacked 256×192 screens, drawn as pixel art and scaled by whole pixels. The product moving through the chain is SKU RC-100, a 12-inch rubber chicken with a squeaker. Everything else is a normal planning desk.
+A browser operations lab for Squawk Logistics Corp. Two stacked 256×192 screens, drawn as pixel art and scaled by whole pixels. The product moving through the chain is SKU RC-100, a 12-inch rubber chicken with a squeaker. Everything else is a normal planning desk.
 
 The chain is Factory → Distributor → Wholesaler → Store. You run the wholesaler for 24 weeks. The other desks order with a realistic over-reaction rule. Customer demand is 4 cases a week, then 8. That single step is enough to make upstream orders swing.
 
@@ -43,7 +43,7 @@ Each case left on hand costs $1.00 a week. Each case on backlog costs $2.00. An 
 
 The grade is your desk's cost only. The debrief also shows the chain cost and a chart of every stage's orders against end demand.
 
-Progress is stored in `localStorage` under `hw-ops-lab-v1`: modules cleared, best cost, and the sound toggle.
+Progress is stored in `localStorage` under `slc-ops-lab-v1`: modules cleared, best cost, and the sound toggle. A save still sitting under the previous key `hw-ops-lab-v1` is copied across on the next load.
 
 ## What the chart is showing
 

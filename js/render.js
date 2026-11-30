@@ -3,6 +3,7 @@ import { BUILDINGS, GROUND_Y } from './layout.js';
 import { drawNumber, numberWidth, text, textCenter, textRight, textWidth, wrapText } from './font.js';
 import { formatMoney } from './sim.js';
 import { GRADE_NOTE } from './content.js';
+import { COMPANY_MARK, SIGN_LINES } from './brand.js';
 
 function fill(ctx, x, y, w, h, color) {
   ctx.fillStyle = color;
@@ -221,13 +222,14 @@ function dither(ctx) {
 }
 
 function sign(ctx) {
-  const x = 78;
-  const w = 108;
+  const widest = Math.max(...SIGN_LINES.map((line) => textWidth(line)));
+  const w = widest + 16;
+  const x = Math.floor((256 - w) / 2);
   fill(ctx, x, 16, w, 26, PAL.navy);
   stroke(ctx, x, 16, w, 26, PAL.steel);
   fill(ctx, x, 16, w, 2, PAL.yellow);
-  text(ctx, 'HARBOR & WICK', x + Math.floor((w - textWidth('HARBOR & WICK')) / 2), 22, PAL.paper);
-  text(ctx, 'SUPPLY CO.', x + Math.floor((w - textWidth('SUPPLY CO.')) / 2), 32, PAL.mute);
+  text(ctx, SIGN_LINES[0], x + Math.floor((w - textWidth(SIGN_LINES[0])) / 2), 22, PAL.paper);
+  text(ctx, SIGN_LINES[1], x + Math.floor((w - textWidth(SIGN_LINES[1])) / 2), 32, PAL.mute);
 }
 
 export function drawTop(ctx, scene) {
@@ -357,7 +359,7 @@ export function drawBottom(ctx, scene) {
 }
 
 function drawTitle(ctx, scene) {
-  text(ctx, 'HARBOR & WICK', 8, 4, PAL.text);
+  text(ctx, COMPANY_MARK, 8, 4, PAL.text);
   textRight(ctx, 'OPS LAB', 250, 4, PAL.dim);
   textCenter(ctx, 'SUPPLY CHAIN', 28, PAL.text, 2);
   textCenter(ctx, 'OPERATIONS LAB', 50, PAL.dim);

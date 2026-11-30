@@ -136,7 +136,7 @@ try {
   const desktop = await openPage(browser, { width: 900, height: 1280 });
   console.log('desktop scale', desktop.scale);
   if (Number(desktop.scale) < 2) throw new Error(`desktop scale ${desktop.scale} is below 2`);
-  await shot(desktop.page, 'scg-title-desktop.png');
+  await shot(desktop.page, 'scg-squawk-title-desktop.png');
 
   const box = await desktop.page.$('#bottom');
   const rect = await box.boundingBox();
@@ -147,7 +147,7 @@ try {
   await desktop.page.waitForFunction(() => window.__SCG.mode === 'title');
 
   await playTo(desktop.page, {
-    shootGameplay: 'scg-gameplay-desktop.png',
+    shootGameplay: 'scg-squawk-gameplay-desktop.png',
     shootDebrief: 'scg-debrief-desktop.png',
   });
   if (desktop.errors.length) throw new Error(desktop.errors.join('\n'));
@@ -156,9 +156,9 @@ try {
   const phone = await openPage(browser, { width: 390, height: 844 }, 2);
   console.log('phone scale', phone.scale);
   if (Number(phone.scale) < 1) throw new Error(`phone scale ${phone.scale}`);
-  await shot(phone.page, 'scg-title-mobile.png');
+  await shot(phone.page, 'scg-squawk-title-mobile.png');
   await playTo(phone.page, {
-    shootGameplay: 'scg-gameplay-mobile.png',
+    shootGameplay: 'scg-squawk-gameplay-mobile.png',
     shootDebrief: 'scg-debrief-mobile.png',
   });
   if (phone.errors.length) throw new Error(phone.errors.join('\n'));

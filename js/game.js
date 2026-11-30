@@ -9,6 +9,7 @@ import {
   trailingIncoming,
 } from './sim.js';
 import { rememberRun, writeSave } from './save.js';
+import { COMPANY_MARK } from './brand.js';
 import {
   LEVELS,
   debriefCopy,
@@ -498,7 +499,7 @@ export class Game {
 
   barCenter() {
     if (this.mode === 'title' || this.mode === 'intro') return '';
-    return 'HARBOR & WICK';
+    return COMPANY_MARK;
   }
 
   barRight() {

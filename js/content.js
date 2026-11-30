@@ -1,4 +1,5 @@
 import { formatMoney } from './sim.js';
+import { COMPANY_MARK } from './brand.js';
 
 export const LEVELS = [
   {
@@ -56,6 +57,7 @@ export function introPages(levelId) {
   const pages = [
     [
       'OPERATIONS MEMO',
+      COMPANY_MARK,
       'FROM  PLANNING OFFICE',
       'TO    WHOLESALER DESK',
       'RE    SKU RC-100',
