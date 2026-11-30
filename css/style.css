@@ -1,0 +1,55 @@
+:root {
+  --scale: 2;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #0c0e13;
+}
+
+body {
+  color: #8b93a7;
+  font-family: "Courier New", ui-monospace, monospace;
+}
+
+#app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+}
+
+#brand, #hint {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+#brand { color: #b7c0d4; }
+
+#stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+canvas {
+  display: block;
+  width: calc(256px * var(--scale));
+  height: calc(192px * var(--scale));
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: #12151c;
+  box-shadow: 0 0 0 1px #2c3344;
+  touch-action: none;
+}
+
+#hint { line-height: 1.35; padding: 0 10px; }
