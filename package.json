@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/sim.test.js tests/save.test.js",
+    "test": "node --test tests/sim.test.js tests/save.test.js tests/font.test.js",
     "start": "python3 -m http.server 8080"
   },
   "devDependencies": {

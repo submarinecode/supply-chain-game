@@ -63,6 +63,7 @@ export class Game {
     this.toastT = 0;
     this.recorded = false;
     this.particles = [];
+    this.deskPage = 0;
     this.rng = makeRng(1);
   }
 
@@ -194,7 +195,15 @@ export class Game {
   }
 
   onPlay(button) {
-    const delta = { up: 1, down: -1, right: 5, left: -5, r: 10, l: -10 }[button];
+    if (button === 'l' || button === 'r' || button === 'select') {
+      const next = button === 'l' ? 0 : button === 'r' ? 1 : this.deskPage ? 0 : 1;
+      if (next !== this.deskPage) {
+        this.deskPage = next;
+        this.audio.blip();
+      }
+      return true;
+    }
+    const delta = { up: 1, down: -1, right: 5, left: -5 }[button];
     if (delta) {
       this.orderQty = clamp(this.orderQty + delta, 0, 99);
       this.pulse = 8;
@@ -224,10 +233,6 @@ export class Game {
     if (button === 'start') {
       this.mode = 'pause';
       this.index = 0;
-      return true;
-    }
-    if (button === 'select') {
-      this.mode = 'help';
       return true;
     }
     return false;
@@ -324,6 +329,7 @@ export class Game {
     if (this.index === 0) this.mode = 'play';
     else if (this.index === 1) this.startLevel(this.levelId, true);
     else if (this.index === 2) this.toggleSound();
+    else if (this.index === 3) this.mode = 'help';
     else {
       this.mode = 'title';
       this.index = 0;
@@ -376,6 +382,7 @@ export class Game {
     this.recorded = false;
     this.particles = [];
     this.introPage = 0;
+    this.deskPage = 0;
     this.mode = skipIntro ? 'play' : 'intro';
   }
 
@@ -384,7 +391,7 @@ export class Game {
     this.audio.setEnabled(next);
     this.save.sound = next;
     writeSave(this.save);
-    this.flash(next ? 'SOUND ON' : 'SOUND OFF');
+    this.flash(next ? 'Sound on' : 'Sound off');
   }
 
   flash(message) {
@@ -491,10 +498,10 @@ export class Game {
   barLeft() {
     if ((this.mode === 'play' || this.mode === 'anim' || this.mode === 'pause' || this.mode === 'help') && this.run) {
       const week = this.mode === 'anim' && this.events ? this.events.week : this.run.week;
-      return `WK ${String(week).padStart(2, '0')}`;
+      return `Wk ${String(week).padStart(2, '0')}`;
     }
-    if (this.mode === 'debrief') return 'DEBRIEF';
-    return 'OPS LAB';
+    if (this.mode === 'debrief') return 'Debrief';
+    return 'Ops lab';
   }
 
   barCenter() {
@@ -504,7 +511,7 @@ export class Game {
 
   barRight() {
     if (this.mode === 'play' || this.mode === 'pause' || this.mode === 'help' || this.mode === 'anim') {
-      return 'WHOLESALER';
+      return 'Wholesaler';
     }
     if (this.mode === 'debrief') return this.summary.grade;
     return 'RC-100';
@@ -543,6 +550,7 @@ export class Game {
         pulse: this.pulse,
         memo: this.memo(snap),
         infoSharing: snap.infoSharing,
+        deskPage: this.deskPage,
       };
     }
     if (this.mode === 'anim') return { ...base, events: this.events };
@@ -553,8 +561,8 @@ export class Game {
   }
 
   memo(snap) {
-    if (snap.infoSharing && snap.week <= 3) return 'POS FEED IS ON THE DESK.';
-    if (snap.week >= 5 && snap.week <= 7) return 'MEMO: STORE ORDERS STEPPED UP.';
+    if (snap.infoSharing && snap.week <= 3) return 'Point of sale is on the desk.';
+    if (snap.week >= 5 && snap.week <= 7) return 'Store orders stepped up.';
     return '';
   }
 }

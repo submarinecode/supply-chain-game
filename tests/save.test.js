@@ -72,13 +72,13 @@ describe('save', () => {
 
 describe('pixel headers', () => {
   it('keeps the company mark inside the 256-wide bars', () => {
-    assert.equal(COMPANY_MARK, 'SQUAWK LOGISTICS CORP');
+    assert.equal(COMPANY_MARK, 'Squawk Logistics Corp');
     assert.ok(textWidth(COMPANY_MARK) <= 256);
-    barsClear('WK 24', COMPANY_MARK, 'WHOLESALER');
-    barsClear('DEBRIEF', COMPANY_MARK, 'A');
-    barsClear('OPS LAB', COMPANY_MARK, 'RC-100');
+    barsClear('Wk 24', COMPANY_MARK, 'Wholesaler');
+    barsClear('Debrief', COMPANY_MARK, 'A');
+    barsClear('Ops lab', COMPANY_MARK, 'RC-100');
     const titleLeft = 8 + textWidth(COMPANY_MARK);
-    const titleRight = 250 - textWidth('OPS LAB');
+    const titleRight = 250 - textWidth('Ops lab');
     assert.ok(titleLeft + 4 <= titleRight);
   });
 
@@ -86,10 +86,10 @@ describe('pixel headers', () => {
     const widest = Math.max(...SIGN_LINES.map((line) => textWidth(line)));
     const board = widest + 16;
     assert.ok(board <= 256);
-    assert.deepEqual(SIGN_LINES, ['SQUAWK LOGISTICS', 'CORP.']);
+    assert.deepEqual(SIGN_LINES, ['Squawk Logistics', 'Corp.']);
     const memo = introPages('bullwhip')[0];
     assert.ok(memo.includes(COMPANY_MARK));
-    assert.ok(memo.length <= 16);
+    assert.ok(memo.length <= 12);
     for (const line of memo) assert.ok(textWidth(line) <= 236, line);
   });
 });

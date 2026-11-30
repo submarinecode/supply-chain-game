@@ -136,19 +136,19 @@ try {
   const desktop = await openPage(browser, { width: 900, height: 1280 });
   console.log('desktop scale', desktop.scale);
   if (Number(desktop.scale) < 2) throw new Error(`desktop scale ${desktop.scale} is below 2`);
-  await shot(desktop.page, 'scg-squawk-title-desktop.png');
+  await shot(desktop.page, 'scg-font-title-desktop.png');
 
   const box = await desktop.page.$('#bottom');
   const rect = await box.boundingBox();
-  const itemY = rect.y + ((92 + 18 + 9) / 192) * rect.height;
+  const itemY = rect.y + ((96 + 20 + 8) / 192) * rect.height;
   await desktop.page.mouse.click(rect.x + rect.width / 2, itemY);
   await desktop.page.waitForFunction(() => window.__SCG.mode === 'select');
   await desktop.page.keyboard.press('Escape');
   await desktop.page.waitForFunction(() => window.__SCG.mode === 'title');
 
   await playTo(desktop.page, {
-    shootGameplay: 'scg-squawk-gameplay-desktop.png',
-    shootDebrief: 'scg-debrief-desktop.png',
+    shootGameplay: 'scg-font-gameplay-desktop.png',
+    shootDebrief: 'scg-font-debrief-desktop.png',
   });
   if (desktop.errors.length) throw new Error(desktop.errors.join('\n'));
   await desktop.page.close();
@@ -156,10 +156,10 @@ try {
   const phone = await openPage(browser, { width: 390, height: 844 }, 2);
   console.log('phone scale', phone.scale);
   if (Number(phone.scale) < 1) throw new Error(`phone scale ${phone.scale}`);
-  await shot(phone.page, 'scg-squawk-title-mobile.png');
+  await shot(phone.page, 'scg-font-title-mobile.png');
   await playTo(phone.page, {
-    shootGameplay: 'scg-squawk-gameplay-mobile.png',
-    shootDebrief: 'scg-debrief-mobile.png',
+    shootGameplay: 'scg-font-gameplay-mobile.png',
+    shootDebrief: 'scg-font-debrief-mobile.png',
   });
   if (phone.errors.length) throw new Error(phone.errors.join('\n'));
 

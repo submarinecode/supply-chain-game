@@ -1,6 +1,6 @@
 import { PAL } from './palette.js';
-import { BUILDINGS, GROUND_Y } from './layout.js';
-import { drawNumber, numberWidth, text, textCenter, textRight, textWidth, wrapText } from './font.js';
+import { BUILDINGS, GROUND_Y, LEVEL_MENU, PAUSE_MENU, TITLE_MENU } from './layout.js';
+import { drawNumber, LINE, numberWidth, text, textCenter, textRight, textWidth, wrapText } from './font.js';
 import { formatMoney } from './sim.js';
 import { GRADE_NOTE } from './content.js';
 import { COMPANY_MARK, SIGN_LINES } from './brand.js';
@@ -186,7 +186,7 @@ function drawBuilding(ctx, building, t, stock, showYou) {
   fill(ctx, building.x + building.w - 6, y + building.h - 16, 2, 2, lamp);
 
   if (showYou && building.you) {
-    text(ctx, 'YOU', building.x + building.w - 18, y - 9, PAL.yellow);
+    textRight(ctx, 'You', building.x + building.w - 2, y - 12, PAL.yellow);
   }
 
   if (!building.you) {
@@ -209,8 +209,8 @@ function yard(ctx) {
 }
 
 function topBar(ctx, left, center, right) {
-  fill(ctx, 0, 0, 256, 12, PAL.bg);
-  fill(ctx, 0, 12, 256, 1, PAL.line);
+  fill(ctx, 0, 0, 256, 15, PAL.bg);
+  fill(ctx, 0, 15, 256, 1, PAL.line);
   text(ctx, left, 4, 3, PAL.dim);
   if (center) text(ctx, center, Math.floor((256 - textWidth(center)) / 2), 3, PAL.text);
   if (right) textRight(ctx, right, 252, 3, PAL.yellow);
@@ -225,11 +225,13 @@ function sign(ctx) {
   const widest = Math.max(...SIGN_LINES.map((line) => textWidth(line)));
   const w = widest + 16;
   const x = Math.floor((256 - w) / 2);
-  fill(ctx, x, 16, w, 26, PAL.navy);
-  stroke(ctx, x, 16, w, 26, PAL.steel);
-  fill(ctx, x, 16, w, 2, PAL.yellow);
-  text(ctx, SIGN_LINES[0], x + Math.floor((w - textWidth(SIGN_LINES[0])) / 2), 22, PAL.paper);
-  text(ctx, SIGN_LINES[1], x + Math.floor((w - textWidth(SIGN_LINES[1])) / 2), 32, PAL.mute);
+  const y = 20;
+  const h = 30;
+  fill(ctx, x, y, w, h, PAL.navy);
+  stroke(ctx, x, y, w, h, PAL.steel);
+  fill(ctx, x, y, w, 2, PAL.yellow);
+  text(ctx, SIGN_LINES[0], x + Math.floor((w - textWidth(SIGN_LINES[0])) / 2), y + 6, PAL.paper);
+  text(ctx, SIGN_LINES[1], x + Math.floor((w - textWidth(SIGN_LINES[1])) / 2), y + 18, PAL.mute);
 }
 
 export function drawTop(ctx, scene) {
@@ -242,7 +244,7 @@ export function drawTop(ctx, scene) {
   if (scene.sign) sign(ctx);
   if (scene.caption && !scene.peaks) {
     scene.caption.forEach((lineText, index) => {
-      text(ctx, lineText, 8, 18 + index * 9, PAL.paper);
+      text(ctx, lineText, 8, 20 + index * LINE, PAL.paper);
     });
   }
   yard(ctx);
@@ -291,7 +293,7 @@ function drawPeaks(ctx, peaks) {
     wholesaler: PAL.yellow,
     retailer: PAL.green,
   };
-  textRight(ctx, 'PEAKS', 250, 16, PAL.dim);
+  textRight(ctx, 'Peaks', 250, 18, PAL.dim);
   for (const building of BUILDINGS) {
     const value = peaks[building.id] || 0;
     const h = Math.max(3, Math.round((value / max) * 34));
@@ -300,7 +302,7 @@ function drawPeaks(ctx, peaks) {
     const y = Math.max(26, roof - h - 3);
     fill(ctx, x, y, 8, roof - y - 2, color[building.id]);
     const label = String(value);
-    const ly = Math.max(16, y - 8);
+    const ly = Math.max(18, y - 10);
     text(ctx, label, x - 2, ly, color[building.id]);
   }
 }
@@ -311,13 +313,13 @@ function rule(ctx, y) {
 
 function bottomChrome(ctx) {
   fill(ctx, 0, 0, 256, 192, PAL.bg);
-  fill(ctx, 0, 0, 256, 13, PAL.panel);
-  fill(ctx, 0, 13, 256, 2, PAL.yellow);
+  fill(ctx, 0, 0, 256, 16, PAL.panel);
+  fill(ctx, 0, 16, 256, 2, PAL.yellow);
 }
 
 function footer(ctx, left, right) {
-  text(ctx, left, 6, 180, PAL.mute);
-  if (right) textRight(ctx, right, 250, 180, PAL.mute);
+  text(ctx, left, 6, 178, PAL.mute);
+  if (right) textRight(ctx, right, 250, 178, PAL.mute);
 }
 
 export function drawBottom(ctx, scene) {
@@ -355,114 +357,132 @@ export function drawBottom(ctx, scene) {
     default:
       text(ctx, scene.mode || '', 8, 24, PAL.text);
   }
-  if (scene.toast) textCenter(ctx, scene.toast, 168, PAL.orange);
+  if (scene.toast) textCenter(ctx, scene.toast, 164, PAL.orange);
 }
 
 function drawTitle(ctx, scene) {
   text(ctx, COMPANY_MARK, 8, 4, PAL.text);
-  textRight(ctx, 'OPS LAB', 250, 4, PAL.dim);
-  textCenter(ctx, 'SUPPLY CHAIN', 28, PAL.text, 2);
-  textCenter(ctx, 'OPERATIONS LAB', 50, PAL.dim);
-  textCenter(ctx, 'SKU RC-100   RUBBER CHICKEN', 68, PAL.yellow);
-  const items = ['BEGIN MODULE', 'MODULE LIST', 'RECORDS'];
+  textRight(ctx, 'Ops lab', 250, 4, PAL.dim);
+  textCenter(ctx, 'Supply chain', 28, PAL.text, 2);
+  textCenter(ctx, 'Operations lab', 52, PAL.dim);
+  textCenter(ctx, 'SKU RC-100   rubber chicken', 70, PAL.yellow);
+  const items = ['Begin module', 'Module list', 'Records'];
   items.forEach((label, index) => {
-    const y = 92 + index * 18;
-    if (index === scene.index) fill(ctx, 48, y - 3, 160, 14, PAL.panel2);
-    text(ctx, `${index === scene.index ? '>' : ' '} ${label}`, 56, y, index === scene.index ? PAL.text : PAL.dim);
+    const y = TITLE_MENU.top + index * TITLE_MENU.stride;
+    if (index === scene.index) fill(ctx, 40, y - 3, 176, 16, PAL.panel2);
+    text(ctx, `${index === scene.index ? '>' : ' '} ${label}`, 52, y, index === scene.index ? PAL.text : PAL.dim);
   });
-  const sound = scene.sound ? 'SOUND ON' : 'SOUND OFF';
-  footer(ctx, 'A CONFIRM', sound);
+  footer(ctx, 'A confirm', scene.sound ? 'Sound on' : 'Sound off');
 }
 
 function drawIntro(ctx, scene) {
-  text(ctx, 'BRIEFING', 8, 4, PAL.text);
+  text(ctx, 'Briefing', 8, 4, PAL.text);
   textRight(ctx, `${scene.page + 1}/${scene.pages.length}`, 250, 4, PAL.dim);
   const lines = scene.pages[scene.page] || [];
   lines.forEach((lineText, index) => {
     const color = index === 0 ? PAL.yellow : PAL.text;
-    text(ctx, lineText, 10, 24 + index * 9, color);
+    text(ctx, lineText, 10, 26 + index * LINE, color);
   });
-  footer(ctx, 'A NEXT', 'B BACK');
+  footer(ctx, 'A next', 'B back');
 }
 
 function drawSelect(ctx, scene) {
-  text(ctx, 'MODULES', 8, 4, PAL.text);
-  textRight(ctx, '24 WEEKS', 250, 4, PAL.dim);
+  text(ctx, 'Modules', 8, 4, PAL.text);
+  textRight(ctx, '24 weeks', 250, 4, PAL.dim);
   scene.levels.forEach((level, index) => {
-    const y = 24 + index * 24;
+    const y = LEVEL_MENU.top + index * LEVEL_MENU.stride;
     const open = level.open;
-    if (index === scene.index) fill(ctx, 4, y - 3, 248, 22, PAL.panel2);
+    if (index === scene.index) fill(ctx, 4, y - 3, 248, 16, PAL.panel2);
     text(ctx, level.code, 8, y, open ? PAL.yellow : PAL.line);
     text(ctx, level.title, 28, y, open ? PAL.text : PAL.mute);
     textRight(ctx, level.status, 250, y, open ? PAL.green : PAL.line);
-    text(ctx, level.blurb, 28, y + 9, PAL.mute);
   });
-  footer(ctx, 'A OPEN', 'B BACK');
+  const selected = scene.levels[scene.index];
+  if (selected) text(ctx, selected.blurb, 8, 164, PAL.mute);
+  footer(ctx, 'A open', 'B back');
 }
 
 function drawRecords(ctx, scene) {
-  text(ctx, 'RECORDS', 8, 4, PAL.text);
-  textRight(ctx, 'BEST COST', 250, 4, PAL.dim);
+  text(ctx, 'Records', 8, 4, PAL.text);
+  textRight(ctx, 'Best cost', 250, 4, PAL.dim);
   if (!scene.levels.some((level) => level.played)) {
     text(ctx, 'No module completed.', 8, 28, PAL.dim);
   }
   scene.levels.forEach((level, index) => {
-    const y = 40 + index * 20;
-    text(ctx, `${level.code} ${level.title}`, 8, y, PAL.text);
+    const y = 36 + index * LINE;
+    text(ctx, `${level.code}  ${level.title}`, 8, y, PAL.text);
     textRight(ctx, level.status, 250, y, level.played ? PAL.yellow : PAL.mute);
   });
-  footer(ctx, '', 'B BACK');
+  footer(ctx, '', 'B back');
 }
 
 function stat(ctx, label, value, x, color) {
-  text(ctx, label, x, 22, PAL.mute);
+  text(ctx, label, x, 26, PAL.mute);
   const w = numberWidth(value);
-  drawNumber(ctx, value, x + Math.floor((72 - w) / 2), 32, color);
+  drawNumber(ctx, value, x + Math.floor((72 - w) / 2), 40, color);
 }
 
 function drawDesk(ctx, scene) {
+  if (scene.deskPage) drawPipeline(ctx, scene);
+  else drawFigures(ctx, scene);
+}
+
+function drawFigures(ctx, scene) {
   const snap = scene.snap;
   text(ctx, 'RC-100', 8, 4, PAL.yellow);
-  textRight(ctx, `WK ${String(snap.week).padStart(2, '0')}/${snap.weeks}`, 250, 4, PAL.text);
-  stat(ctx, 'ON HAND', snap.inventory, 8, snap.inventory < 4 ? PAL.orange : PAL.text);
-  stat(ctx, 'BACKLOG', snap.backlog, 90, snap.backlog > 0 ? PAL.red : PAL.text);
-  stat(ctx, 'STORE ORD', snap.incomingOrder, 176, snap.incomingOrder >= 12 ? PAL.orange : PAL.blue);
+  textRight(ctx, `Week ${String(snap.week).padStart(2, '0')}/${snap.weeks}`, 250, 4, PAL.text);
+  stat(ctx, 'On hand', snap.inventory, 8, snap.inventory < 4 ? PAL.orange : PAL.text);
+  stat(ctx, 'Backlog', snap.backlog, 92, snap.backlog > 0 ? PAL.red : PAL.text);
+  stat(ctx, 'Store order', snap.incomingOrder, 176, snap.incomingOrder >= 12 ? PAL.orange : PAL.blue);
 
-  text(ctx, `ARRIVED ${snap.arrived}`, 8, 48, PAL.dim);
-  text(ctx, `SHIPPED ${snap.shipped}`, 90, 48, PAL.dim);
   const demand = snap.infoSharing
-    ? `END DEMAND  ${snap.customerDemand} CS`
-    : 'END DEMAND  WITHHELD';
-  text(ctx, demand, 8, 58, snap.infoSharing ? PAL.blue : PAL.mute);
-  rule(ctx, 68);
+    ? `End demand  ${snap.customerDemand} cases`
+    : 'End demand  withheld';
+  text(ctx, demand, 8, 64, snap.infoSharing ? PAL.blue : PAL.mute);
+  rule(ctx, 80);
 
-  text(ctx, 'IN TRANSIT', 8, 74, PAL.dim);
+  text(ctx, 'Your order', 8, 90, PAL.dim);
+  const box = scene.pulse > 0 ? PAL.yellow : PAL.line;
+  stroke(ctx, 168, 84, 78, 24, box);
+  fill(ctx, 169, 85, 76, 22, PAL.panel);
+  const nw = numberWidth(scene.orderQty);
+  drawNumber(ctx, scene.orderQty, 168 + Math.floor((78 - nw) / 2), 88, PAL.yellow);
+  const yHint = snap.infoSharing ? 'Y demand' : 'Y average';
+  text(ctx, `A send     X match     ${yHint}`, 8, 116, PAL.mute);
+  rule(ctx, 132);
+
+  text(ctx, `This week  ${formatMoney(snap.weekCost)}`, 8, 142, PAL.text);
+  textRight(ctx, `Total  ${formatMoney(snap.totalCost)}`, 250, 142, PAL.yellow);
+  if (scene.memo) text(ctx, scene.memo, 8, 158, PAL.orange);
+  footer(ctx, 'L figures', 'R pipeline');
+}
+
+function drawPipeline(ctx, scene) {
+  const snap = scene.snap;
+  text(ctx, 'Pipeline', 8, 4, PAL.text);
+  textRight(ctx, `Week ${String(snap.week).padStart(2, '0')}`, 250, 4, PAL.yellow);
+  text(ctx, `Arrived  ${snap.arrived}`, 8, 26, PAL.text);
+  text(ctx, `Shipped  ${snap.shipped}`, 130, 26, PAL.text);
+  const demand = snap.infoSharing
+    ? `End demand  ${snap.customerDemand}`
+    : 'End demand  withheld';
+  text(ctx, demand, 8, 42, snap.infoSharing ? PAL.blue : PAL.mute);
+  rule(ctx, 58);
+
+  text(ctx, 'In transit', 8, 66, PAL.dim);
   const due1 = snap.week + 1;
   const due2 = snap.week + 2;
-  text(ctx, `DUE WK ${String(due1).padStart(2, '0')}`, 8, 86, PAL.text);
-  textRight(ctx, String(snap.pipeline[0]), 78, 86, PAL.text);
-  meter(ctx, 86, 88, snap.pipeline[0]);
-  text(ctx, `DUE WK ${String(due2).padStart(2, '0')}`, 8, 98, PAL.text);
-  textRight(ctx, String(snap.pipeline[1]), 78, 98, PAL.text);
-  meter(ctx, 86, 100, snap.pipeline[1]);
-  rule(ctx, 110);
+  text(ctx, `Due week ${String(due1).padStart(2, '0')}`, 8, 82, PAL.text);
+  textRight(ctx, String(snap.pipeline[0]), 118, 82, PAL.text);
+  meter(ctx, 128, 86, snap.pipeline[0]);
+  text(ctx, `Due week ${String(due2).padStart(2, '0')}`, 8, 98, PAL.text);
+  textRight(ctx, String(snap.pipeline[1]), 118, 98, PAL.text);
+  meter(ctx, 128, 102, snap.pipeline[1]);
 
-  text(ctx, 'REPLENISHMENT', 8, 116, PAL.dim);
-  const box = scene.pulse > 0 ? PAL.yellow : PAL.line;
-  stroke(ctx, 168, 112, 78, 18, box);
-  fill(ctx, 169, 113, 76, 16, PAL.panel);
-  const nw = numberWidth(scene.orderQty);
-  drawNumber(ctx, scene.orderQty, 168 + Math.floor((78 - nw) / 2), 116, PAL.yellow);
-  const yHint = snap.infoSharing ? 'Y POS' : 'Y AVG';
-  text(ctx, `A SEND   X MATCH   ${yHint}`, 8, 132, PAL.mute);
-  rule(ctx, 142);
-
-  text(ctx, `WEEK ${formatMoney(snap.weekCost)}`, 8, 148, PAL.text);
-  textRight(ctx, `TOTAL ${formatMoney(snap.totalCost)}`, 250, 148, PAL.yellow);
-  text(ctx, 'HOLD $1.00', 8, 158, PAL.mute);
-  text(ctx, 'BACKORDER $2.00', 90, 158, PAL.mute);
-  if (scene.memo) text(ctx, scene.memo, 8, 170, PAL.orange);
-  else spark(ctx, snap.recentIncoming, 8, 170, 240, 14);
+  spark(ctx, snap.recentIncoming, 8, 114, 240, 22);
+  text(ctx, 'Hold $1.00 / case-week', 8, 146, PAL.mute);
+  text(ctx, 'Backorder $2.00 / case-week', 8, 160, PAL.mute);
+  footer(ctx, 'L figures', 'R pipeline');
 }
 
 function meter(ctx, x, y, value) {
@@ -473,7 +493,7 @@ function meter(ctx, x, y, value) {
 
 function spark(ctx, values, x, y, w, h) {
   const shown = values.slice(-20);
-  text(ctx, 'STORE ORDERS', x, y, PAL.mute);
+  text(ctx, 'Store orders', x, y, PAL.mute);
   if (shown.length === 0) return;
   const max = Math.max(8, ...shown);
   const slot = Math.floor(w / 20);
@@ -485,32 +505,32 @@ function spark(ctx, values, x, y, w, h) {
 
 function drawPosting(ctx, scene) {
   const events = scene.events;
-  text(ctx, 'POSTING', 8, 4, PAL.text);
-  textRight(ctx, `WK ${String(events.week).padStart(2, '0')}`, 250, 4, PAL.yellow);
+  text(ctx, 'Posting', 8, 4, PAL.text);
+  textRight(ctx, `Week ${String(events.week).padStart(2, '0')}`, 250, 4, PAL.yellow);
   const rows = [
-    ['SHIPPED TO STORE', events.shipped],
-    ['ORDER TO DISTRIBUTOR', events.playerOrder],
-    ['ON HAND AFTER FILL', events.inventory],
-    ['BACKLOG', events.backlog],
-    ['DIST. DISPATCHED', events.distributorShipped],
+    ['Shipped to the store', events.shipped],
+    ['Order to the distributor', events.playerOrder],
+    ['On hand after the fill', events.inventory],
+    ['Backlog', events.backlog],
+    ['Distributor dispatched', events.distributorShipped],
   ];
   rows.forEach((row, index) => {
-    const y = 28 + index * 16;
+    const y = 30 + index * 18;
     text(ctx, row[0], 8, y, PAL.dim);
     textRight(ctx, String(row[1]), 250, y, index === 3 && row[1] > 0 ? PAL.red : PAL.text);
   });
-  text(ctx, `WEEK COST ${formatMoney(events.weekCost)}`, 8, 120, PAL.yellow);
-  text(ctx, 'Goods dispatched now arrive in 2 weeks.', 8, 140, PAL.mute);
-  footer(ctx, 'A SKIP', '');
+  text(ctx, `Week cost  ${formatMoney(events.weekCost)}`, 8, 132, PAL.yellow);
+  text(ctx, 'Dispatched goods arrive in 2 weeks.', 8, 152, PAL.mute);
+  footer(ctx, 'A skip', '');
 }
 
 function drawChart(ctx, scene) {
   const history = scene.summary.history;
-  text(ctx, 'ORDERS VS END DEMAND', 8, 4, PAL.text);
-  const x0 = 30;
-  const y0 = 22;
-  const x1 = 250;
-  const y1 = 108;
+  text(ctx, 'Orders vs end demand', 8, 4, PAL.text);
+  const x0 = 28;
+  const y0 = 26;
+  const x1 = 248;
+  const y1 = 100;
   fill(ctx, x0, y0, x1 - x0, y1 - y0, PAL.panel);
   const max = niceMax(Math.max(
     scene.summary.peaks.factory,
@@ -547,47 +567,47 @@ function drawChart(ctx, scene) {
       if (Math.floor(x / 2) % 2 === 0) fill(ctx, x, Math.round(y), 1, 1, PAL.white);
     }
   }
-  text(ctx, 'W1', x0, y1 + 3, PAL.mute);
-  textCenter(ctx, 'WEEK', y1 + 3, PAL.mute);
-  textRight(ctx, `W${n}`, x1, y1 + 3, PAL.mute);
+  text(ctx, 'W1', x0, y1 + 4, PAL.mute);
+  textCenter(ctx, 'Week', y1 + 4, PAL.mute);
+  textRight(ctx, `W${n}`, x1, y1 + 4, PAL.mute);
 
   const legend = [
     ['POS', PAL.white],
-    ['STORE', PAL.green],
-    ['YOU', PAL.yellow],
-    ['DIST', PAL.blue],
-    ['PLANT', PAL.orange],
+    ['Store', PAL.green],
+    ['You', PAL.yellow],
+    ['Dist', PAL.blue],
+    ['Plant', PAL.orange],
   ];
   legend.forEach((item, index) => {
-    const x = 8 + (index % 5) * 50;
-    const y = 126;
-    fill(ctx, x, y + 1, 6, 4, item[1]);
+    const x = 8 + index * 50;
+    const y = 118;
+    fill(ctx, x, y + 2, 6, 4, item[1]);
     text(ctx, item[0], x + 8, y, PAL.dim);
   });
-  text(ctx, `YOUR COST ${formatMoney(scene.summary.player)}`, 8, 140, PAL.text);
-  textRight(ctx, `GRADE ${scene.summary.grade}`, 250, 140, gradeColor(scene.summary.grade));
-  text(ctx, `CHAIN ${formatMoney(scene.summary.chain)}`, 8, 152, PAL.dim);
+  text(ctx, `Your cost  ${formatMoney(scene.summary.player)}`, 8, 136, PAL.text);
+  textRight(ctx, `Grade ${scene.summary.grade}`, 250, 136, gradeColor(scene.summary.grade));
+  text(ctx, `Chain  ${formatMoney(scene.summary.chain)}`, 8, 150, PAL.dim);
   text(ctx, GRADE_NOTE[scene.summary.grade] || '', 8, 164, PAL.mute);
-  footer(ctx, 'A EXPLANATION', 'B MODULES');
+  footer(ctx, 'A explanation', 'B modules');
 }
 
 function drawExplanation(ctx, scene) {
-  text(ctx, 'DEBRIEF', 8, 4, PAL.text);
-  textRight(ctx, `GRADE ${scene.summary.grade}`, 250, 4, gradeColor(scene.summary.grade));
-  text(ctx, scene.summary.grade, 8, 22, gradeColor(scene.summary.grade), 3);
-  text(ctx, `YOUR COST`, 48, 24, PAL.mute);
-  text(ctx, formatMoney(scene.summary.player), 48, 34, PAL.text);
-  text(ctx, `CHAIN ${formatMoney(scene.summary.chain)}`, 48, 46, PAL.dim);
-  rule(ctx, 64);
-  let y = 70;
+  text(ctx, 'Debrief', 8, 4, PAL.text);
+  textRight(ctx, `Grade ${scene.summary.grade}`, 250, 4, gradeColor(scene.summary.grade));
+  text(ctx, scene.summary.grade, 8, 24, gradeColor(scene.summary.grade), 2);
+  text(ctx, 'Your cost', 40, 24, PAL.mute);
+  text(ctx, formatMoney(scene.summary.player), 40, 36, PAL.text);
+  text(ctx, `Chain  ${formatMoney(scene.summary.chain)}`, 40, 50, PAL.dim);
+  rule(ctx, 66);
+  let y = 74;
   for (const sentence of scene.copy) {
-    for (const lineText of wrapText(sentence, 42)) {
+    for (const lineText of wrapText(sentence, 240)) {
       text(ctx, lineText, 8, y, PAL.text);
-      y += 9;
+      y += LINE;
     }
     y += 4;
   }
-  footer(ctx, 'A MODULES', 'B CHART');
+  footer(ctx, 'A modules', 'B chart');
 }
 
 function gradeColor(grade) {
@@ -605,36 +625,42 @@ function niceMax(value) {
 }
 
 function drawPause(ctx, scene) {
-  text(ctx, 'PAUSED', 8, 4, PAL.text);
-  text(ctx, 'WEEK HELD', 8, 24, PAL.dim);
-  const items = ['RESUME', 'RESTART MODULE', scene.sound ? 'SOUND ON' : 'SOUND OFF', 'QUIT TO MENU'];
+  text(ctx, 'Paused', 8, 4, PAL.text);
+  text(ctx, 'Week held', 8, 28, PAL.dim);
+  const items = [
+    'Resume',
+    'Restart module',
+    scene.sound ? 'Sound on' : 'Sound off',
+    'Desk reference',
+    'Quit to menu',
+  ];
   items.forEach((label, index) => {
-    const y = 46 + index * 18;
-    if (index === scene.index) fill(ctx, 28, y - 3, 180, 14, PAL.panel2);
-    text(ctx, `${index === scene.index ? '>' : ' '} ${label}`, 36, y, index === scene.index ? PAL.text : PAL.dim);
+    const y = PAUSE_MENU.top + index * PAUSE_MENU.stride;
+    if (index === scene.index) fill(ctx, 24, y - 3, 200, 16, PAL.panel2);
+    text(ctx, `${index === scene.index ? '>' : ' '} ${label}`, 32, y, index === scene.index ? PAL.text : PAL.dim);
   });
-  footer(ctx, 'A CONFIRM', 'B RESUME');
+  footer(ctx, 'A confirm', 'B resume');
 }
 
 function drawHelp(ctx, scene) {
-  text(ctx, 'DESK REFERENCE', 8, 4, PAL.text);
+  text(ctx, 'Desk reference', 8, 4, PAL.text);
   const rows = [
-    ['ARROWS', 'ORDER BY 1 AND 5'],
-    ['L R', 'ORDER BY 10'],
-    ['A', 'CONFIRM THE ORDER'],
-    ['B', 'RESTORE LAST ORDER'],
-    ['X', 'COPY THE STORE ORDER'],
-    ['Y', scene.infoSharing ? 'COPY POINT OF SALE' : '4-WEEK AVERAGE'],
-    ['START', 'PAUSE'],
-    ['SELECT', 'CLOSE THIS PAGE'],
-    ['HOLDING', '$1.00 / CASE-WEEK'],
-    ['BACKORDER', '$2.00 / CASE-WEEK'],
-    ['LEAD TIME', '2 WEEKS'],
+    ['Arrows', 'Order by 1 and by 5'],
+    ['A', 'Confirm the order'],
+    ['B', 'Restore the last order'],
+    ['X', 'Copy the store order'],
+    ['Y', scene.infoSharing ? 'Copy end demand' : 'Use a 4-week average'],
+    ['L / R', 'Figures or pipeline'],
+    ['Select', 'Toggle that page'],
+    ['Start', 'Pause'],
+    ['Holding', '$1.00 per case-week'],
+    ['Backorder', '$2.00 per case-week'],
+    ['Lead time', '2 weeks'],
   ];
   rows.forEach((row, index) => {
-    const y = 22 + index * 13;
+    const y = 24 + index * 13;
     text(ctx, row[0], 8, y, PAL.yellow);
     text(ctx, row[1], 78, y, PAL.text);
   });
-  footer(ctx, '', 'B CLOSE');
+  footer(ctx, '', 'B close');
 }

@@ -5,41 +5,41 @@ export const LEVELS = [
   {
     id: 'bullwhip',
     code: '01',
-    title: 'BULLWHIP EFFECT',
+    title: 'Bullwhip effect',
     blurb: ['A modest step in end demand.', 'You see only the store order.', 'Other desks order alone.'],
   },
   {
     id: 'infoshare',
     code: '02',
-    title: 'INFORMATION SHARING',
+    title: 'Information sharing',
     requires: 'bullwhip',
     blurb: ['Same demand as module 01.', 'Point of sale is on your desk.', 'The other desks still cannot see it.'],
   },
   {
     id: 'eoq',
     code: '03',
-    title: 'SAFETY STOCK AND EOQ',
+    title: 'Safety stock and EOQ',
     locked: true,
     blurb: ['Holding cost against order cost.', 'Not in this build.'],
   },
   {
     id: 'lead',
     code: '04',
-    title: 'LEAD TIME VARIABILITY',
+    title: 'Lead time variability',
     locked: true,
     blurb: ['Arrivals on a spread, not a date.', 'Not in this build.'],
   },
   {
     id: 'source',
     code: '05',
-    title: 'SINGLE VS MULTI-SOURCE',
+    title: 'Single vs multi-source',
     locked: true,
     blurb: ['One supplier stops shipping.', 'Not in this build.'],
   },
   {
     id: 'kanban',
     code: '06',
-    title: 'KANBAN VS PUSH',
+    title: 'Kanban vs push',
     locked: true,
     blurb: ['Replenish to a card, or push.', 'Not in this build.'],
   },
@@ -56,73 +56,61 @@ export const GRADE_NOTE = {
 export function introPages(levelId) {
   const pages = [
     [
-      'OPERATIONS MEMO',
+      'Operations memo',
       COMPANY_MARK,
-      'FROM  PLANNING OFFICE',
-      'TO    WHOLESALER DESK',
-      'RE    SKU RC-100',
+      'To the wholesaler desk',
+      'Re: SKU RC-100',
       '',
-      'You are assigned weekly',
-      'replenishment for SKU',
-      'RC-100, rubber chicken,',
-      '12-inch, with squeaker.',
-      '',
-      'It is a standard catalog',
-      'item. Treat the numbers',
-      'as you would for any',
-      'other case-pack SKU.',
+      'You order this SKU each',
+      'week. It is a 12-inch',
+      'rubber chicken with a',
+      'squeaker. Treat the',
+      'numbers as you would',
+      'for any case-pack item.',
     ],
     [
-      'EACH WEEK',
+      'Each week',
       '',
-      'You will see the store',
-      'order, on-hand stock,',
-      'backlog, and cases',
-      'already in transit.',
+      'The desk shows on-hand',
+      'stock, backlog, and the',
+      'store order. L or R opens',
+      'the pipeline page.',
       '',
       'Lead time is 2 weeks.',
-      'Holding cost is $1.00',
-      'per case per week.',
-      'A backorder costs $2.00',
-      'per case per week.',
-      '',
+      'Holding is $1.00 a case.',
+      'A backorder is $2.00.',
       'Arrows set the order.',
-      'A confirms it.',
     ],
   ];
   if (levelId === 'infoshare') {
     pages.push([
-      'INFORMATION SHARING',
+      'Information sharing',
       '',
       'This replays module 01.',
-      'End-customer demand is',
-      'on the desk each week.',
+      'End demand is on the',
+      'desk each week.',
       '',
       'The store, distributor,',
       'and factory still cannot',
       'see that figure.',
       '',
-      'Y copies point of sale',
-      'into the order field.',
-      'What you send upstream',
-      'is still your decision.',
+      'Y copies it into the',
+      'order. You still decide.',
     ]);
   } else {
     pages.push([
-      'THE DESK',
+      'The desk',
       '',
       'End demand has been',
       '4 cases a week. You do',
       'not see that figure.',
       '',
       'You see the store order.',
-      'The store, distributor,',
-      'and factory are other',
-      'planners. Each orders',
+      'The other desks order',
       'from their own customer.',
       '',
-      'Do not assume a spike',
-      'is the new base rate.',
+      'Do not treat a spike as',
+      'the new base rate.',
     ]);
   }
   return pages;
@@ -130,19 +118,19 @@ export function introPages(levelId) {
 
 export function debriefCopy(summary) {
   const peaks = summary.peaks;
-  const first = 'The bullwhip effect is the amplification of order swings as they move upstream, away from the customer.';
-  const second = `End demand settled at ${peaks.demand} cases. Peaks were store ${peaks.retailer}, this desk ${peaks.wholesaler}, distributor ${peaks.distributor}, factory ${peaks.factory}.`;
+  const first = 'The bullwhip effect is the growth of order swings as they move upstream, away from the customer.';
+  const second = `End demand settled at ${peaks.demand}. Peaks were store ${peaks.retailer}, this desk ${peaks.wholesaler}, distributor ${peaks.distributor}, factory ${peaks.factory}.`;
   const third = summary.infoSharing
-    ? 'Point of sale was visible, so the order could follow the customer instead of the store swing. Passing that same figure upstream, and keeping changes small, is what damps the wave.'
-    : 'Sharing end-customer demand, keeping order changes small, and shortening the two-week lead time are how a chain stops amplifying noise.';
+    ? 'Point of sale was visible, so the order could follow the customer. Passing it upstream, and keeping changes small, damps the wave.'
+    : 'Sharing end demand, keeping order changes small, and shortening the two-week lead time stops the chain from amplifying noise.';
   return [first, second, third];
 }
 
 export function levelStatus(save, level) {
-  if (level.locked) return 'LATER';
-  if (level.requires && !save.cleared[level.requires]) return 'LOCKED';
+  if (level.locked) return 'Later';
+  if (level.requires && !save.cleared[level.requires]) return 'Locked';
   const best = save.best[level.id];
-  if (!best) return 'READY';
+  if (!best) return 'Ready';
   return `${best.grade} ${formatMoney(best.cost)}`;
 }
 
@@ -153,6 +141,6 @@ export function levelOpen(save, level) {
 }
 
 export function lockedReason(level) {
-  if (level.locked) return 'NOT IN THIS BUILD';
-  return 'COMPLETE MODULE 01';
+  if (level.locked) return 'Not in this build';
+  return 'Complete module 01';
 }
