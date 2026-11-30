@@ -20,7 +20,7 @@ const KEYS = {
   Escape: 'b',
 };
 
-const REPEAT = new Set(['up', 'down', 'left', 'right', 'l', 'r']);
+const REPEAT = new Set(['up', 'down', 'left', 'right']);
 
 const GP = {
   0: 'a',

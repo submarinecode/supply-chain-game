@@ -1,6 +1,6 @@
-# Harbor & Wick — Supply Chain Operations Lab
+# Squawk Logistics Corp — Supply Chain Operations Lab
 
-A browser operations lab for the bullwhip effect. Two stacked 256×192 screens, drawn as pixel art and scaled by whole pixels. The product moving through the chain is SKU RC-100, a 12-inch rubber chicken with a squeaker. Everything else is a normal planning desk.
+A browser operations lab for Squawk Logistics Corp. Two stacked 256×192 screens, drawn as pixel art and scaled by whole pixels. The product moving through the chain is SKU RC-100, a 12-inch rubber chicken with a squeaker. Everything else is a normal planning desk.
 
 The chain is Factory → Distributor → Wholesaler → Store. You run the wholesaler for 24 weeks. The other desks order with a realistic over-reaction rule. Customer demand is 4 cases a week, then 8. That single step is enough to make upstream orders swing.
 
@@ -27,11 +27,15 @@ Keyboard mapping matches a later handheld port:
 | B back / restore last order | X, or Escape |
 | X copy the store order | S |
 | Y average, or copy point of sale | A |
-| L / R change the order by 10 | Q / W |
+| L figures page / R pipeline page | Q / W |
 | Start pause | Enter |
-| Select help, or sound on the title | Shift |
+| Select toggles the desk page, or sound on the title | Shift |
 
-On the order desk, up/down change the quantity by 1 and left/right by 5. A gamepad uses the same actions: south button confirms, east button goes back, west is Y, north is X, shoulders are L/R, and the d-pad or left stick moves. The mouse can activate menus. It is not a touch control panel. The bottom screen is figures only.
+On the order desk, up/down change the quantity by 1 and left/right by 5. L returns to the figures page. R opens the pipeline page (in-transit, arrivals, the cost rates, and recent store orders). Select toggles between those two pages. The desk reference is on the pause menu. A gamepad uses the same actions: south button confirms, east button goes back, west is Y, north is X, shoulders are L/R, and the d-pad or left stick moves. The mouse can activate menus. It is not a touch control panel. The bottom screen is figures only.
+
+## Type
+
+The screens use Desk, an original bitmap face in `js/font.js`. Capitals are 8px, lowercase sits on a 5px x-height with 2px descenders, widths are proportional, and letters are separated by 1px. It is drawn for this project, so no third-party font license applies. `I` has serifs so it is not the hooked stem of `J`, and `5` keeps a flat top so it is not `S`.
 
 ## Modules
 
@@ -43,7 +47,7 @@ Each case left on hand costs $1.00 a week. Each case on backlog costs $2.00. An 
 
 The grade is your desk's cost only. The debrief also shows the chain cost and a chart of every stage's orders against end demand.
 
-Progress is stored in `localStorage` under `hw-ops-lab-v1`: modules cleared, best cost, and the sound toggle.
+Progress is stored in `localStorage` under `slc-ops-lab-v1`: modules cleared, best cost, and the sound toggle. A save still sitting under the previous key `hw-ops-lab-v1` is copied across on the next load.
 
 ## What the chart is showing
 
