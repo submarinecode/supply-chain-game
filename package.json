@@ -1,0 +1,12 @@
+{
+  "name": "harbor-wick-ops-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/sim.test.js",
+    "start": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.19.0"
+  }
+}
